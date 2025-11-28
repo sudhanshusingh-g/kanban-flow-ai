@@ -1,73 +1,77 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 🚀 Overview
 
-Currently, two official plugins are available:
+**KanbanFlow AI** is a modern, lightweight Kanban board built with  **React + TypeScript** .
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+It helps users visually manage tasks across different project stages while providing a smooth, intuitive experience with  **drag-and-drop** ,  **AI-assisted task generation** , and  **local persistence** .
 
-## React Compiler
+This project is designed to demonstrate real-world engineering practices, clean component architecture, and modern UI/UX patterns.
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
 
-## Expanding the ESLint configuration
+## ✨ **Features**
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 🧠 **AI-Powered Task Assistance**
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+* Generate task descriptions using an AI helper (mock/integrated depending on environment).
+* AI improves user efficiency and helps break down high-level tasks into actionable subtasks.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### 🎯 **Fully Functional Kanban Workflow**
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+* Organize tasks into multiple columns (Backlog, In Progress, Review, Done).
+* Drag tasks between columns to update progress.
+* Add, edit, delete, and reorder tasks.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 🎨 **Theme Switcher (Light / Dark Mode)**
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+* Toggle between themes with a single click.
+* UI persists the user’s theme preference via  **localStorage** .
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### 📦 **LocalStorage Persistence**
+
+* All tasks, columns, and app settings persist even after page refresh.
+* No backend required — the board state is saved locally.
+
+### 🧩 **Subtasks & Priority Levels**
+
+* Add subtasks to break large tasks into smaller actionable items.
+* Assign priority levels (Low, Medium, High, Urgent).
+* Clean visual indicators for priority.
+
+### 🖱️ **Drag & Drop (Smooth & Modern)**
+
+* Built using a drag-and-drop library compatible with React.
+* Smooth animations and reorder logic for tasks inside columns.
+
+
+
+| Layer                       | Technology                                                               |
+| --------------------------- | ------------------------------------------------------------------------ |
+| **Frontend**          | React + TypeScript                                                       |
+| **State Persistence** | LocalStorage                                                             |
+| **Drag & Drop**       | e.g.,`@dnd-kit/core`,`@dnd-kit/sortable ` ,`` `@dnd-kit/utilities `` |
+| **Styling**           | Tailwind CSS                                                             |
+| **Utilities**         | UUID for unique task IDs                                                 |
+
+
+
+## 📦 **Installation & Setup**
+
+### **1. Clone the repository**
+
+<pre class="overflow-visible!" data-start="2734" data-end="2820"><div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary"><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-sh"><span><span>git </span><span>clone</span><span> https://github.com/yourusername/kanbanflow-ai.git
+</span><span>cd</span><span> kanbanflow-ai
+</span></span></code></div></div></pre>
+
+### **2. Install dependencies**
+
+<pre class="overflow-visible!" data-start="2854" data-end="2875"><div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary"><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-sh"><span><span>npm install
+</span></span></code></div></div></pre>
+
+### **3. Run locally**
+
+<pre class="overflow-visible!" data-start="2900" data-end="2921"><div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary"><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-sh"><span><span>npm run dev
+</span></span></code></div></div></pre>
+
+### **4. Build for production**
+
+<pre class="overflow-visible!" data-start="2955" data-end="2978"><div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary"><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-sh"><span><span>npm run build</span></span></code></div></div></pre>
